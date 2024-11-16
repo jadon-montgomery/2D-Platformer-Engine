@@ -13,6 +13,10 @@ config_version=4
 config/name="Platformer Project"
 config/icon="res://icon.png"
 
+[global]
+
+window=false
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true
