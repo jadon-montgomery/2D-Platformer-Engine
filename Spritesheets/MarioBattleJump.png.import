@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Mario Run-Sheet.png-e36d519f7633e18eea9b39cc26dd0ebf.stex"
+path="res://.import/MarioBattleJump.png-a1631680b4feec454cffff440f6dc372.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Mario Run-Sheet.png"
-dest_files=[ "res://.import/Mario Run-Sheet.png-e36d519f7633e18eea9b39cc26dd0ebf.stex" ]
+source_file="res://Spritesheets/MarioBattleJump.png"
+dest_files=[ "res://.import/MarioBattleJump.png-a1631680b4feec454cffff440f6dc372.stex" ]
 
 [params]
 
