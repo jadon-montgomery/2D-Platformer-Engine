@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/MarioCrouch.png-75eec7ee461998a3c7298feb702df152.stex"
+path="res://.import/TrajectoryEnd.png-25ba8027eb365a5fe5623266d5139ded.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://MarioCrouch.png"
-dest_files=[ "res://.import/MarioCrouch.png-75eec7ee461998a3c7298feb702df152.stex" ]
+source_file="res://Spritesheets/TrajectoryEnd.png"
+dest_files=[ "res://.import/TrajectoryEnd.png-25ba8027eb365a5fe5623266d5139ded.stex" ]
 
 [params]
 
@@ -20,7 +20,7 @@ compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0
 flags/repeat=0
-flags/filter=true
+flags/filter=false
 flags/mipmaps=false
 flags/anisotropic=false
 flags/srgb=2
