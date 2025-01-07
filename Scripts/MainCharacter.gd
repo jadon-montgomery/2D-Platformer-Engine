@@ -10,10 +10,17 @@ export var maxSpeed = 150
 export var wallJumpPushBack = 500 
 export var wallJumpChargeMin = -500
 export var wallJumpChargeMax = -300
+<<<<<<< HEAD
 export var jumpForce = -200
 
 #Base values
 const GRAVITY = 10
+=======
+
+#Base values
+const GRAVITY = 20
+const JUMPFORCE = -400
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 const WALLSLIDEFRICTION = 30
 var activateCrouch = false
 var activateSprint = false
@@ -24,9 +31,15 @@ var isWallSliding = false
 var defaultAcceleration
 var defaultMaxSpeed
 var direction = "right"
+<<<<<<< HEAD
 var isJumping
 var velocity = Vector2(0,0)
 var wallJumpForce = jumpForce
+=======
+var jumpAnimationTrigger = "off"
+var velocity = Vector2(0,0)
+var wallJumpForce = JUMPFORCE
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 var allowTrajectoryRefresh = false
 
 #References
@@ -37,9 +50,13 @@ onready var RWallDetector = $WallDetector
 onready var RCoyoteTimer = $CoyoteTimer
 onready var RTrajectoryLine = $TrajectoryLine
 onready var RMovementDisabled = $MovementDisabled
+<<<<<<< HEAD
 onready var RAnimatedSprite = $AnimatedSprite
 
 
+=======
+
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 #Test Variables 
 onready var RLabel = $Text
 var groundRotation #currently unused, but may need later 
@@ -62,7 +79,10 @@ func _physics_process(delta):
 
 	_action_B(delta)
 	_handle_animations()
+<<<<<<< HEAD
 	
+=======
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 	if RMovementDisabled.is_stopped() and !isWallSliding:	
 		_action_A()	
 		_horizontal_movement()
@@ -95,7 +115,10 @@ func _neutral():
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right") or Input.is_action_pressed("Down") and is_on_floor() and !forcedCrouch: #Behave as if control stick is in neutral
 		if RMovementDisabled.is_stopped() and !isWallSliding:
 			velocity.x = lerp(velocity.x, 0, friction)
+<<<<<<< HEAD
 			
+=======
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 	elif forcedCrouch:
 		velocity.x = lerp(velocity.x, 0, friction)
 	
@@ -140,7 +163,11 @@ func _horizontal_movement():
 	
 	#RIGHT
 	if Input.is_action_pressed("Right"):
+<<<<<<< HEAD
 		RAnimatedSprite.flip_h = false
+=======
+		$Sprite.flip_h = false
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		direction = "right"
 		RWallDetector.rotation = deg2rad(-90)
 		
@@ -166,7 +193,11 @@ func _horizontal_movement():
 	
 	#LEFT		
 	elif Input.is_action_pressed("Left"):
+<<<<<<< HEAD
 		RAnimatedSprite.flip_h = true
+=======
+		$Sprite.flip_h = true
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		direction = "left"
 		RWallDetector.rotation = deg2rad(90)
 				
@@ -191,6 +222,7 @@ func _horizontal_movement():
 			velocity.x = lerp(velocity.x, -jogSpeed, friction)
 			
 func _action_A():
+<<<<<<< HEAD
 	
 	if Input.is_action_just_pressed("ActionA"):
 		#JUMP
@@ -202,6 +234,18 @@ func _action_A():
 	if Input.is_action_just_released("ActionA") and !is_on_wall():
 		_handle_max_jump_height()		
 			
+=======
+	if Input.is_action_just_pressed("ActionA"):
+		#JUMP
+		if is_on_floor() or !is_on_floor() and !RCoyoteTimer.is_stopped():
+			velocity.y = JUMPFORCE
+			jumpAnimationTrigger = "on"
+			
+	#VARING HEIGHT
+	if Input.is_action_just_released("ActionA") and !is_on_wall():
+		_handle_max_jump_height()	
+		
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 func _action_B(delta):
 	wall_jump()
 		
@@ -217,10 +261,15 @@ func _action_B(delta):
 func wall_jump():
 	
 	if isWallSliding and Input.is_action_just_released("ActionB") and direction == "right":
+<<<<<<< HEAD
 		RAnimatedSprite.flip_h = true
 		isWallSliding = false
 		RAnimatedSprite.speed_scale = 2.5
 		RAnimatedSprite.play("Jump")
+=======
+		$Sprite.flip_h = true
+		isWallSliding = false
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		RMovementDisabled.start()
 		direction = "left"
 		RWallDetector.rotation = deg2rad(90)
@@ -228,10 +277,15 @@ func wall_jump():
 		velocity.y = wallJumpForce
 		
 	elif isWallSliding and Input.is_action_just_released("ActionB") and direction == "left":
+<<<<<<< HEAD
 		RAnimatedSprite.flip_h = false
 		isWallSliding = false
 		RAnimatedSprite.speed_scale = 2.5
 		RAnimatedSprite.play("Jump")
+=======
+		$Sprite.flip_h = false
+		isWallSliding = false
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		RMovementDisabled.start()
 		direction = "right"
 		RWallDetector.rotation = deg2rad(-90)
@@ -242,12 +296,19 @@ func _wall_slide(delta):
 	
 	if RWallDetector.is_colliding() and !is_on_floor():
 		isWallSliding = true
+<<<<<<< HEAD
 		RAnimatedSprite.speed_scale = 1
 		RAnimatedSprite.play("WallSlide")
 		velocity.y += (WALLSLIDEFRICTION * delta)
 		velocity.y = min(velocity.y, WALLSLIDEFRICTION)
 	else:
 		wallJumpForce = jumpForce
+=======
+		velocity.y += (WALLSLIDEFRICTION * delta)
+		velocity.y = min(velocity.y, WALLSLIDEFRICTION)
+	else:
+		wallJumpForce = JUMPFORCE
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		isWallSliding = false
 
 func _restore_default_stats():
@@ -270,15 +331,23 @@ func _determine_forced_crouch():
 		forcedCrouch = false
 		
 func _trajectory_line(delta):
+<<<<<<< HEAD
 
 	if isWallSliding:
 		allowTrajectoryRefresh = true
 		RTrajectoryLine.update_trajectory(direction, wallJumpForce, GRAVITY, delta, wallJumpPushBack)
+=======
+	
+	if isWallSliding:
+		allowTrajectoryRefresh = true
+		RTrajectoryLine.update_trajectory(direction, wallJumpForce, GRAVITY, delta)
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
 		RTrajectoryLine.visible = true
 		
 	elif allowTrajectoryRefresh:
 		allowTrajectoryRefresh = false
 		RTrajectoryLine.visible = false
+<<<<<<< HEAD
 		wallJumpForce = jumpForce
 		RTrajectoryLine._refresh()
 
@@ -292,3 +361,13 @@ func _trajectory_line(delta):
 func _on_AnimatedSprite_animation_finished():
 	if RAnimatedSprite.animation == "Uncrouch":
 		activateCrouch = false
+=======
+		wallJumpForce = JUMPFORCE
+		RTrajectoryLine._refresh()
+
+	if isWallSliding and Input.is_action_pressed("Up")	or Input.is_action_pressed("Down"):
+		if isWallSliding and Input.is_action_pressed("Down") and wallJumpForce < wallJumpChargeMax:
+			wallJumpForce += 10
+		elif isWallSliding and Input.is_action_pressed("Up") and wallJumpForce > wallJumpChargeMin:
+			wallJumpForce -= 10
+>>>>>>> fd9e30426d56c95bda65da8fa8381e3c7b33b878
