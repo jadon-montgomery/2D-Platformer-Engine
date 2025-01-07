@@ -10,10 +10,10 @@ export var maxSpeed = 150
 export var wallJumpPushBack = 500 
 export var wallJumpChargeMin = -500
 export var wallJumpChargeMax = -300
+export var jumpForce = -200
 
 #Base values
-const GRAVITY = 20
-const JUMPFORCE = -400
+const GRAVITY = 10
 const WALLSLIDEFRICTION = 30
 var activateCrouch = false
 var activateSprint = false
@@ -24,9 +24,9 @@ var isWallSliding = false
 var defaultAcceleration
 var defaultMaxSpeed
 var direction = "right"
-var jumpAnimationTrigger = "off"
+var isJumping
 var velocity = Vector2(0,0)
-var wallJumpForce = JUMPFORCE
+var wallJumpForce = jumpForce
 var allowTrajectoryRefresh = false
 
 #References
@@ -37,6 +37,8 @@ onready var RWallDetector = $WallDetector
 onready var RCoyoteTimer = $CoyoteTimer
 onready var RTrajectoryLine = $TrajectoryLine
 onready var RMovementDisabled = $MovementDisabled
+onready var RAnimatedSprite = $AnimatedSprite
+
 
 #Test Variables 
 onready var RLabel = $Text
@@ -60,6 +62,7 @@ func _physics_process(delta):
 
 	_action_B(delta)
 	_handle_animations()
+	
 	if RMovementDisabled.is_stopped() and !isWallSliding:	
 		_action_A()	
 		_horizontal_movement()
@@ -71,13 +74,14 @@ func _physics_process(delta):
 	
 	#UNCROUCH
 	if activateCrouch && !Input.is_action_pressed("Down") && !forcedCrouch:
-		activateCrouch = false
+		RAnimatedSprite.play("Uncrouch")
+		RAnimatedSprite.speed_scale = 3
 		$CrouchingCollision.disabled = true
 		$CollisionShape2D.disabled = false
 	
 	wasOnFloor = is_on_floor() #is_on_floor updates every time move_and_slide is called, so we store the previous value here
 	velocity.y += GRAVITY 
-	velocity.y = move_and_slide(velocity, Vector2.UP,true).y #Puts velocity into motion
+	velocity.y = move_and_slide(velocity, Vector2.UP,false).y #Puts velocity into motion
 	
 	if (wasOnFloor && !is_on_floor()):
 		RCoyoteTimer.start()
@@ -91,32 +95,40 @@ func _neutral():
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right") or Input.is_action_pressed("Down") and is_on_floor() and !forcedCrouch: #Behave as if control stick is in neutral
 		if RMovementDisabled.is_stopped() and !isWallSliding:
 			velocity.x = lerp(velocity.x, 0, friction)
+			
 	elif forcedCrouch:
 		velocity.x = lerp(velocity.x, 0, friction)
 	
 func _handle_animations():
+	
+	if isWallSliding:
+		RAnimatedSprite.play("WallSlide")
+	
 	if Input.is_action_just_pressed("ActionA") and is_on_floor() or Input.is_action_just_pressed("ActionA") and !is_on_floor() and !RCoyoteTimer.is_stopped():
-		if int(rand_range(1, 3)) == 1:
-			$Sprite.play("Mario Jump Midair")
-		else:
-			$Sprite.play("Mario Jump MidairV2")
-		return
+			isJumping = true
+			RAnimatedSprite.speed_scale = 2.5
+			RAnimatedSprite.play("Jump")
 		
-	if is_on_floor():
+	if is_on_floor() and !activateCrouch:
 			
-		if velocity.x > 15 and !Input.is_action_pressed("Down") and !forcedCrouch or velocity.x < -15 and !Input.is_action_pressed("Down"):
-			$Sprite.play("Mario Run")
-			
+		if  velocity.x > 15 and !Input.is_action_pressed("Down") and !forcedCrouch or velocity.x < -15 and !Input.is_action_pressed("Down"):
+			isJumping = false
+			RAnimatedSprite.play("Walk")
+			RAnimatedSprite.speed_scale = velocity.length() / maxSpeed *1.2
+	
 		elif Input.is_action_pressed("Down"):
+			isJumping = false
 			_crouch()
 			
-		elif !Input.is_action_pressed("Down") and !Input.is_action_pressed("Right") and !Input.is_action_pressed("Left") and !forcedCrouch:
-			$Sprite.play("Mario Idle")
-			jumpAnimationTrigger = "off"
+		elif !Input.is_action_just_pressed("ActionA") and !Input.is_action_pressed("Down") and !Input.is_action_pressed("Right") and !Input.is_action_pressed("Left") and !forcedCrouch:
+			isJumping = false
+			RAnimatedSprite.speed_scale = 1
+			RAnimatedSprite.play("Idle")
 			
-	if not is_on_floor() and jumpAnimationTrigger == "off":
-		$Sprite.play("Mario Fall")
-	
+	if !is_on_floor() and !isJumping and !isWallSliding:
+		RAnimatedSprite.speed_scale = 2
+		RAnimatedSprite.play("Falling")
+		
 func _handle_max_jump_height():
 	if (!Input.is_action_pressed("ActionA")):
 		if (velocity.y < -200 && velocity.y > -300): #Mid jump height
@@ -125,9 +137,10 @@ func _handle_max_jump_height():
 			velocity.y = velocity.y/2.5
 
 func _horizontal_movement():
+	
 	#RIGHT
 	if Input.is_action_pressed("Right"):
-		$Sprite.flip_h = false
+		RAnimatedSprite.flip_h = false
 		direction = "right"
 		RWallDetector.rotation = deg2rad(-90)
 		
@@ -153,7 +166,7 @@ func _horizontal_movement():
 	
 	#LEFT		
 	elif Input.is_action_pressed("Left"):
-		$Sprite.flip_h = true
+		RAnimatedSprite.flip_h = true
 		direction = "left"
 		RWallDetector.rotation = deg2rad(90)
 				
@@ -176,18 +189,19 @@ func _horizontal_movement():
 		#Can only move when jumping (forcedCrouch)
 		elif !is_on_floor():
 			velocity.x = lerp(velocity.x, -jogSpeed, friction)
-	
+			
 func _action_A():
+	
 	if Input.is_action_just_pressed("ActionA"):
 		#JUMP
 		if is_on_floor() or !is_on_floor() and !RCoyoteTimer.is_stopped():
-			velocity.y = JUMPFORCE
-			jumpAnimationTrigger = "on"
+			velocity.y = jumpForce
+			isJumping = true
 			
 	#VARING HEIGHT
 	if Input.is_action_just_released("ActionA") and !is_on_wall():
-		_handle_max_jump_height()	
-		
+		_handle_max_jump_height()		
+			
 func _action_B(delta):
 	wall_jump()
 		
@@ -203,8 +217,10 @@ func _action_B(delta):
 func wall_jump():
 	
 	if isWallSliding and Input.is_action_just_released("ActionB") and direction == "right":
-		$Sprite.flip_h = true
+		RAnimatedSprite.flip_h = true
 		isWallSliding = false
+		RAnimatedSprite.speed_scale = 2.5
+		RAnimatedSprite.play("Jump")
 		RMovementDisabled.start()
 		direction = "left"
 		RWallDetector.rotation = deg2rad(90)
@@ -212,8 +228,10 @@ func wall_jump():
 		velocity.y = wallJumpForce
 		
 	elif isWallSliding and Input.is_action_just_released("ActionB") and direction == "left":
-		$Sprite.flip_h = false
+		RAnimatedSprite.flip_h = false
 		isWallSliding = false
+		RAnimatedSprite.speed_scale = 2.5
+		RAnimatedSprite.play("Jump")
 		RMovementDisabled.start()
 		direction = "right"
 		RWallDetector.rotation = deg2rad(-90)
@@ -224,10 +242,12 @@ func _wall_slide(delta):
 	
 	if RWallDetector.is_colliding() and !is_on_floor():
 		isWallSliding = true
+		RAnimatedSprite.speed_scale = 1
+		RAnimatedSprite.play("WallSlide")
 		velocity.y += (WALLSLIDEFRICTION * delta)
 		velocity.y = min(velocity.y, WALLSLIDEFRICTION)
 	else:
-		wallJumpForce = JUMPFORCE
+		wallJumpForce = jumpForce
 		isWallSliding = false
 
 func _restore_default_stats():
@@ -235,33 +255,40 @@ func _restore_default_stats():
 		maxSpeed = defaultMaxSpeed
 		
 func _crouch():
-	$Sprite.play("Mario Crouch Hold")
+	if !activateCrouch:
+		RAnimatedSprite.speed_scale = 3
+		RAnimatedSprite.play("Crouch")
 	activateCrouch = true
 	$CrouchingCollision.disabled = false
 	$CollisionShape2D.disabled = true
 	
 func _determine_forced_crouch():
-	if global_position.distance_to(RForcedCrouchDetector.get_collision_point()) < 14:
+	if global_position.distance_to(RForcedCrouchDetector.get_collision_point()) < 9 and is_on_floor():
 		forcedCrouch = true
 		_crouch()
 	else:
 		forcedCrouch = false
 		
 func _trajectory_line(delta):
-	
+
 	if isWallSliding:
 		allowTrajectoryRefresh = true
-		RTrajectoryLine.update_trajectory(direction, wallJumpForce, GRAVITY, delta)
+		RTrajectoryLine.update_trajectory(direction, wallJumpForce, GRAVITY, delta, wallJumpPushBack)
 		RTrajectoryLine.visible = true
 		
 	elif allowTrajectoryRefresh:
 		allowTrajectoryRefresh = false
 		RTrajectoryLine.visible = false
-		wallJumpForce = JUMPFORCE
+		wallJumpForce = jumpForce
 		RTrajectoryLine._refresh()
 
+	
 	if isWallSliding and Input.is_action_pressed("Up")	or Input.is_action_pressed("Down"):
 		if isWallSliding and Input.is_action_pressed("Down") and wallJumpForce < wallJumpChargeMax:
-			wallJumpForce += 10
+			wallJumpForce += 4
 		elif isWallSliding and Input.is_action_pressed("Up") and wallJumpForce > wallJumpChargeMin:
-			wallJumpForce -= 10
+			wallJumpForce -= 4
+
+func _on_AnimatedSprite_animation_finished():
+	if RAnimatedSprite.animation == "Uncrouch":
+		activateCrouch = false
