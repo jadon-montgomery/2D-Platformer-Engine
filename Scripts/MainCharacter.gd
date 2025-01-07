@@ -122,8 +122,8 @@ func _handle_animations():
 			RAnimatedSprite.speed_scale = 1
 			RAnimatedSprite.play("Idle")
 			
-	if !is_on_floor() and !isJumping and !isWallSliding:
-		RAnimatedSprite.speed_scale = 2
+	if !is_on_floor() and !isJumping and !isWallSliding and RCoyoteTimer.is_stopped():
+		RAnimatedSprite.speed_scale = 1.5
 		RAnimatedSprite.play("Falling")
 		
 func _handle_max_jump_height():

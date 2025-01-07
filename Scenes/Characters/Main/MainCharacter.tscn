@@ -279,7 +279,6 @@ wallJumpChargeMax = -200
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 frames = SubResource( 118 )
 animation = "Falling"
-frame = 1
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
