@@ -310,8 +310,7 @@ scale = Vector2( 0.2, 0.2 )
 enabled = true
 
 [node name="WallDetector" type="RayCast2D" parent="."]
-visible = false
-modulate = Color( 0, 1, 0.647059, 1 )
+modulate = Color( 1, 0.631373, 0, 1 )
 rotation = -1.5708
 scale = Vector2( 0.5, 0.5 )
 enabled = true

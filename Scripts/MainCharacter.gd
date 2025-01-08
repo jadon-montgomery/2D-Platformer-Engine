@@ -28,6 +28,7 @@ var isJumping
 var velocity = Vector2(0,0)
 var wallJumpForce = jumpForce
 var allowTrajectoryRefresh = false
+var activateWallSlide = false
 
 #References
 onready var RForcedCrouchDetector = $ForcedCrouchDetector
@@ -58,17 +59,18 @@ func _physics_process(delta):
 	
 	if is_on_floor():
 		reverseMidAirDirection = false
+		isJumping = false
 
-	_action_B(delta)
-	_handle_animations()
+	_action_B()
+	_action_A(delta)	
 	if RMovementDisabled.is_stopped() and !isWallSliding:	
-		_action_A()	
 		_horizontal_movement()
 
 	_debug_logs()
 	_determine_forced_crouch()
 	_trajectory_line(delta)
 	_neutral()
+	_handle_animations()
 	
 	#UNCROUCH
 	if activateCrouch && !Input.is_action_pressed("Down") && !forcedCrouch:
@@ -102,27 +104,23 @@ func _handle_animations():
 		RAnimatedSprite.play("WallSlide")
 	
 	if Input.is_action_just_pressed("ActionA") and is_on_floor() or Input.is_action_just_pressed("ActionA") and !is_on_floor() and !RCoyoteTimer.is_stopped():
-			isJumping = true
 			RAnimatedSprite.speed_scale = 2.5
 			RAnimatedSprite.play("Jump")
 		
-	if is_on_floor() and !activateCrouch:
+	if is_on_floor() and !activateCrouch and !isJumping:
 			
 		if  velocity.x > 15 and !Input.is_action_pressed("Down") and !forcedCrouch or velocity.x < -15 and !Input.is_action_pressed("Down"):
-			isJumping = false
 			RAnimatedSprite.play("Walk")
 			RAnimatedSprite.speed_scale = velocity.length() / maxSpeed *1.2
 	
 		elif Input.is_action_pressed("Down"):
-			isJumping = false
 			_crouch()
 			
 		elif !Input.is_action_just_pressed("ActionA") and !Input.is_action_pressed("Down") and !Input.is_action_pressed("Right") and !Input.is_action_pressed("Left") and !forcedCrouch:
-			isJumping = false
 			RAnimatedSprite.speed_scale = 1
 			RAnimatedSprite.play("Idle")
 			
-	if !is_on_floor() and !isJumping and !isWallSliding and RCoyoteTimer.is_stopped():
+	if !is_on_floor() and !isJumping and !isWallSliding and RMovementDisabled.is_stopped() and RCoyoteTimer.is_stopped():
 		RAnimatedSprite.speed_scale = 1.5
 		RAnimatedSprite.play("Falling")
 		
@@ -187,25 +185,28 @@ func _horizontal_movement():
 		elif !is_on_floor():
 			velocity.x = lerp(velocity.x, -jogSpeed, friction)
 			
-func _action_A():
-	
-	if Input.is_action_just_pressed("ActionA"):
-		#JUMP
-		if is_on_floor() or !is_on_floor() and !RCoyoteTimer.is_stopped():
-			velocity.y = jumpForce
-			isJumping = true
+func _action_A(delta):
+	if RMovementDisabled.is_stopped() and !isWallSliding:	
+		if Input.is_action_just_pressed("ActionA"):
+			#JUMP
+			if is_on_floor() or !is_on_floor() and !RCoyoteTimer.is_stopped():
+				velocity.y = jumpForce
+				isJumping = true
+				activateCrouch = false
+				
+		#VARING HEIGHT
+		if Input.is_action_just_released("ActionA") and !is_on_wall():
+			_handle_max_jump_height()		
 			
-	#VARING HEIGHT
-	if Input.is_action_just_released("ActionA") and !is_on_wall():
-		_handle_max_jump_height()		
-		
-func _action_B(delta):
 	wall_jump()
 		
 	#This should always be checked After is_action_just_released to avoid conflict
-	if Input.is_action_pressed("ActionB") and RMovementDisabled.is_stopped():
+	if Input.is_action_just_pressed("ActionA") and !is_on_floor() and RWallDetector.is_colliding():
+		activateWallSlide = true
+	if activateWallSlide:
 		_wall_slide(delta)
 		
+func _action_B():
 	if Input.is_action_pressed("ActionB"):
 			activateSprint = true
 	else:
@@ -213,9 +214,10 @@ func _action_B(delta):
 
 func wall_jump():
 	
-	if isWallSliding and Input.is_action_just_released("ActionB") and direction == "right":
+	if isWallSliding and Input.is_action_just_released("ActionA") and direction == "right":
 		RAnimatedSprite.flip_h = true
 		isWallSliding = false
+		activateWallSlide = false
 		RAnimatedSprite.speed_scale = 2.5
 		RAnimatedSprite.play("Jump")
 		RMovementDisabled.start()
@@ -224,9 +226,10 @@ func wall_jump():
 		velocity.x = -wallJumpPushBack	
 		velocity.y = wallJumpForce
 		
-	elif isWallSliding and Input.is_action_just_released("ActionB") and direction == "left":
+	elif isWallSliding and Input.is_action_just_released("ActionA") and direction == "left":
 		RAnimatedSprite.flip_h = false
 		isWallSliding = false
+		activateWallSlide = false
 		RAnimatedSprite.speed_scale = 2.5
 		RAnimatedSprite.play("Jump")
 		RMovementDisabled.start()
@@ -237,7 +240,7 @@ func wall_jump():
 		
 func _wall_slide(delta):
 	
-	if RWallDetector.is_colliding() and !is_on_floor():
+	if Input.is_action_pressed("ActionA") and RWallDetector.is_colliding():
 		isWallSliding = true
 		RAnimatedSprite.speed_scale = 1
 		RAnimatedSprite.play("WallSlide")
@@ -245,6 +248,7 @@ func _wall_slide(delta):
 		velocity.y = min(velocity.y, WALLSLIDEFRICTION)
 	else:
 		wallJumpForce = jumpForce
+		activateWallSlide = false
 		isWallSliding = false
 
 func _restore_default_stats():

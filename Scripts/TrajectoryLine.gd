@@ -30,7 +30,7 @@ func update_trajectory(direction, force: float, gravity: float, delta: float, ch
 		
 	#draw line
 	for i in get_point_count():
-		print(RCollisionTestBody.position)
+
 		if collision:
 			if i <= get_point_count() - 1:
 				maxPoints -=1
