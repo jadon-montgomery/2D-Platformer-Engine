@@ -13,7 +13,7 @@ This project is a shelved prototype of a platforming project started in late 202
 - This project contains most developed iteration of the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3) and serves as an excellent example of its execution
 - The trajectory line determines the trajectory and execution of the character's wall jump. It also can be lengthened for a better height 
 
-## Getting Started
+# Getting Started
 
 ### Prerequisites
 - [Godot Engine 3.6.3](https://godotengine.org/download/3.x/windows/)
