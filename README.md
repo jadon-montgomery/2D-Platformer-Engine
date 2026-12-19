@@ -4,27 +4,27 @@
 
 This project is a shelved prototype of a platforming project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes a 2D Trajectory Line.
 
-## Features
+# Features
 - Fully customizable character stats: Acceleration, Friction, Jog Speed, Max Speed, Wall Jump Force, and more!
 - A controlled test environment utilizing the character's platforming and wall jump capabilities
 - Goober Character and themed environmental sprites fully created by [Jikker Manccini](https://github.com/Jikkermanccini)
 - Mario and test environmental sprites created by [Jadon Montgomery](https://github.com/jadon-montgomery)
-# 2D Trajectory Line
+## 2D Trajectory Line
 - This project contains most developed iteration of the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3) and serves as an excellent example of its execution
 - The trajectory line determines the trajectory and execution of the character's wall jump. It also can be lengthened for a better height 
 
 # Getting Started
 
-### Prerequisites
+## Prerequisites
 - [Godot Engine 3.6.3](https://godotengine.org/download/3.x/windows/)
 
-### Running the project
+## Running the project
 1. Open Godot 3.6
 2. Select ``Import`` Then browse and add the project to the project menu
 3. When prompted select the ``Import and Edit`` to begin loading the project
 4. Click the play button on the top right of the screen to execute the app
 
-### How to Play
+## How to Play
 - Run/Move: ``A`` and ``D``
 - Sprint: press and hold ``K`` while running
 - Jump: ``J``
