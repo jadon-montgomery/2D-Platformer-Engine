@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a shelved prototype of a platforming project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes a 2D Trajectory Line.
+This project is a shelved prototype of a platforming project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes a 2D Trajectory Line. You play as a green goober character and use your abilities to navigate through a test environment.
 
 # Features
 - Fully customizable character stats: Acceleration, Friction, Jog Speed, Max Speed, Wall Jump Force, and more!
