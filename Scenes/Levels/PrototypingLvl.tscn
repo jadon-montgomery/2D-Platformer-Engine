@@ -62,6 +62,7 @@ resource_local_to_scene = true
 
 [node name="MainCharacter" parent="." instance=ExtResource( 2 )]
 position = Vector2( 148, 406 )
+maxSpeed = 220
 
 [node name="Camera2D" type="Camera2D" parent="MainCharacter"]
 current = true
