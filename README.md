@@ -2,23 +2,23 @@
 
 ## Overview
 
-This project is a shelved prototype of a platforming project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes a 2D Trajectory Line. You play as a green goober character and use your abilities to navigate through a test environment.
+This project is a shelved prototype of a platformer project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3). You play as a green goober character and use your abilities to navigate through a test environment.
 
 # Features
 - Fully customizable character stats: Acceleration, Friction, Jog Speed, Max Speed, Wall Jump Force, and more!
 - A controlled test environment utilizing the character's platforming and wall jump capabilities
-- Green goober character sprites created by [Jikker Manccini](https://github.com/Jikkermanccini)
-- Mario character and test environment sprites created by [Jadon Montgomery](https://github.com/jadon-montgomery)
+- Green goober character sprites (in prototype-2/main) created by [Jikker Manccini](https://github.com/Jikkermanccini)
+- Mario character (in prototype-1) and test environment sprites (all branches) created by [Jadon Montgomery](https://github.com/jadon-montgomery)
 ## 2D Trajectory Line
 - This project contains the most developed iteration of the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3) and serves as an excellent example of its execution
-- The trajectory line determines the trajectory and execution of the character's wall jump. It also can be lengthened for a better height 
+- The trajectory line determines the path and execution of the character's wall jump. It also can be lengthened for a better height 
 
 # Getting Started
 
 ## Running the project
 1. Open Godot 3.6
-2. Select ``Import`` Then browse and add the project to the project menu
-3. When prompted select the ``Import and Edit`` to begin loading the project
+2. Select ``Import``, then browse and add the project to the project menu
+3. When prompted select ``Import and Edit`` to begin loading the project
 4. Click the play button on the top right of the screen to execute the app
 
 ## How to Play
