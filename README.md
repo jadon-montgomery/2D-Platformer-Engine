@@ -33,7 +33,6 @@ This project is a shelved prototype of a platformer project started in late 2025
 - [Godot Engine 3.6.3](https://godotengine.org/download/3.x/windows/)
 
 # Preview
-------
 <img width="1274" height="738" alt="2D Character Engine Demo" src="https://github.com/user-attachments/assets/5e63f5aa-37fd-4c45-a8df-d335dbd6a5d8" />
 
 
