@@ -7,7 +7,7 @@ This project is a shelved prototype of a platforming project started in late 202
 # Features
 - Fully customizable character stats: Acceleration, Friction, Jog Speed, Max Speed, Wall Jump Force, and more!
 - A controlled test environment utilizing the character's platforming and wall jump capabilities
-- Green Goober character sprites created by [Jikker Manccini](https://github.com/Jikkermanccini)
+- Green goober character sprites created by [Jikker Manccini](https://github.com/Jikkermanccini)
 - Mario character and test environment sprites created by [Jadon Montgomery](https://github.com/jadon-montgomery)
 ## 2D Trajectory Line
 - This project contains most developed iteration of the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3) and serves as an excellent example of its execution
