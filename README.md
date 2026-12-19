@@ -1,4 +1,4 @@
-# 8-Bit Platformer Engine
+# 2D Platformer Engine
 
 ## Overview
 
