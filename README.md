@@ -15,9 +15,6 @@ This project is a shelved prototype of a platforming project started in late 202
 
 # Getting Started
 
-## Prerequisites
-- [Godot Engine 3.6.3](https://godotengine.org/download/3.x/windows/)
-
 ## Running the project
 1. Open Godot 3.6
 2. Select ``Import`` Then browse and add the project to the project menu
@@ -31,6 +28,9 @@ This project is a shelved prototype of a platforming project started in late 202
 - Crouch: ``S`` while grounded
 - Wall Jump: hold ``J`` while hugging a wall to stick to it. Release to be launched along the trajectory path
 - Adjust Wall Jump Distance: ``W`` and ``S`` while sticking to a wall
+
+## Prerequisites
+- [Godot Engine 3.6.3](https://godotengine.org/download/3.x/windows/)
 
 Preview
 ------
