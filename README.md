@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a shelved prototype of a platformer project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3). You play as a green goober character and use your abilities to navigate through a test environment.
+This project is a shelved prototype of a platformer project started in late 2025. It includes a customizable 2D platformer engine with a wall jumping system that utilizes the [2D Trajectory Line](https://github.com/jadon-montgomery/2D-Trajectory-Line-GodotV4.3). You play as a green goober character and use your abilities to navigate through a test environment. Built with Godot 3.6.3
 
 # Features
 - Mario-inspired physics with variable jump height, focused momentum, and gravity.
